@@ -26,30 +26,35 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const primaryBlue = Color(0xFF1D4ED8); // Royal Blue
+    const lightBg = Color(0xFFF8FAFC); // Clean slate-50 background
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'E-Commerce',
       theme: ThemeData(
         useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFFAFAFA),
+        scaffoldBackgroundColor: lightBg,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF1D4ED8),
-          primary: const Color(0xFF1D4ED8),
+          seedColor: primaryBlue,
+          primary: primaryBlue,
+          secondary: const Color(0xFF3B82F6),
           surface: Colors.white,
+          surfaceTint: Colors.transparent,
         ),
         appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFFFAFAFA),
+          backgroundColor: lightBg,
           surfaceTintColor: Colors.transparent,
           elevation: 0,
           scrolledUnderElevation: 0,
           titleTextStyle: TextStyle(
-            color: Color(0xFF111827),
+            color: Color(0xFF0F172A),
             fontSize: 20,
             fontWeight: FontWeight.w700,
             letterSpacing: -0.3,
           ),
           iconTheme: IconThemeData(
-            color: Color(0xFF111827),
+            color: Color(0xFF0F172A),
           ),
         ),
         cardTheme: CardThemeData(
@@ -57,12 +62,12 @@ class MyApp extends StatelessWidget {
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: const BorderSide(color: Color(0xFFF1F3F5)),
+            side: const BorderSide(color: Color(0xFFE2E8F0)),
           ),
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF18181B),
+            backgroundColor: primaryBlue,
             foregroundColor: Colors.white,
             elevation: 0,
             shape: RoundedRectangleBorder(
@@ -71,6 +76,7 @@ class MyApp extends StatelessWidget {
             textStyle: const TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w600,
+              letterSpacing: 0.1,
             ),
           ),
         ),

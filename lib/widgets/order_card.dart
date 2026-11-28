@@ -13,8 +13,9 @@ class OrderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const primaryBlue = Color(0xFF1D4ED8);
     Color statusBgColor = const Color(0xFFEFF6FF);
-    Color statusTextColor = const Color(0xFF1D4ED8);
+    Color statusTextColor = primaryBlue;
 
     if (order.status.toLowerCase() == 'delivered') {
       statusBgColor = const Color(0xFFDCFCE7);
@@ -28,11 +29,11 @@ class OrderCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFF1F3F5)),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withAlpha(4),
+            color: const Color(0xFF0F172A).withAlpha(6),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -55,7 +56,7 @@ class OrderCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF111827),
+                        color: Color(0xFF0F172A),
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -63,7 +64,7 @@ class OrderCard extends StatelessWidget {
                       '${order.orderDate.day}/${order.orderDate.month}/${order.orderDate.year} • ${order.paymentMethod}',
                       style: const TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF71717A),
+                        color: Color(0xFF64748B),
                       ),
                     ),
                   ],
@@ -74,12 +75,13 @@ class OrderCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: statusBgColor,
                   borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: statusTextColor.withAlpha(40)),
                 ),
                 child: Text(
                   order.status,
                   style: TextStyle(
                     fontSize: 12,
-                    fontWeight: FontWeight.w600,
+                    fontWeight: FontWeight.w700,
                     color: statusTextColor,
                   ),
                 ),
@@ -89,7 +91,7 @@ class OrderCard extends StatelessWidget {
 
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 12),
-            child: Divider(color: Color(0xFFF1F3F5), height: 1),
+            child: Divider(color: Color(0xFFF1F5F9), height: 1),
           ),
 
           // Products Ordered Preview
@@ -100,22 +102,22 @@ class OrderCard extends StatelessWidget {
             );
 
             return Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
+              padding: const EdgeInsets.symmetric(vertical: 5),
               child: Row(
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(6),
                     child: Container(
-                      width: 32,
-                      height: 32,
-                      color: const Color(0xFFF4F4F5),
+                      width: 34,
+                      height: 34,
+                      color: const Color(0xFFF1F5F9),
                       child: Image.network(
                         product.imageUrl,
                         fit: BoxFit.cover,
                         errorBuilder: (_, __, ___) => const Icon(
                           Icons.image_outlined,
                           size: 16,
-                          color: Color(0xFFA1A1AA),
+                          color: Color(0xFF94A3B8),
                         ),
                       ),
                     ),
@@ -129,7 +131,7 @@ class OrderCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w500,
-                        color: Color(0xFF18181B),
+                        color: Color(0xFF0F172A),
                       ),
                     ),
                   ),
@@ -137,7 +139,7 @@ class OrderCard extends StatelessWidget {
                     'Qty: ${entry.value}',
                     style: const TextStyle(
                       fontSize: 12,
-                      color: Color(0xFF71717A),
+                      color: Color(0xFF64748B),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -145,8 +147,8 @@ class OrderCard extends StatelessWidget {
                     '₹${(product.price * entry.value).toStringAsFixed(2)}',
                     style: const TextStyle(
                       fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: Color(0xFF111827),
+                      fontWeight: FontWeight.w700,
+                      color: primaryBlue,
                     ),
                   ),
                 ],
@@ -156,7 +158,7 @@ class OrderCard extends StatelessWidget {
 
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 10),
-            child: Divider(color: Color(0xFFF1F3F5), height: 1),
+            child: Divider(color: Color(0xFFF1F5F9), height: 1),
           ),
 
           // Total Amount Footer
@@ -168,15 +170,15 @@ class OrderCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF71717A),
+                  color: Color(0xFF64748B),
                 ),
               ),
               Text(
                 '₹${order.totalAmount.toStringAsFixed(2)}',
                 style: const TextStyle(
-                  fontSize: 16,
+                  fontSize: 16.5,
                   fontWeight: FontWeight.w800,
-                  color: Color(0xFF111827),
+                  color: primaryBlue,
                 ),
               ),
             ],

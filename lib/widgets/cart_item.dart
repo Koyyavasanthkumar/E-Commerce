@@ -19,16 +19,18 @@ class CartItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const primaryBlue = Color(0xFF1D4ED8);
+
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFF1F3F5)),
+        border: Border.all(color: const Color(0xFFE2E8F0)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withAlpha(4),
+            color: const Color(0xFF0F172A).withAlpha(6),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -43,13 +45,13 @@ class CartItem extends StatelessWidget {
             child: Container(
               width: 70,
               height: 70,
-              color: const Color(0xFFF4F4F5),
+              color: const Color(0xFFF1F5F9),
               child: Image.network(
                 product.imageUrl,
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) => const Icon(
                   Icons.image_outlined,
-                  color: Color(0xFFA1A1AA),
+                  color: Color(0xFF94A3B8),
                 ),
               ),
             ),
@@ -68,7 +70,7 @@ class CartItem extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 14.5,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF18181B),
+                    color: Color(0xFF0F172A),
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -76,17 +78,18 @@ class CartItem extends StatelessWidget {
                   '₹${product.price.toStringAsFixed(2)}',
                   style: const TextStyle(
                     fontSize: 13,
-                    color: Color(0xFF71717A),
+                    color: Color(0xFF64748B),
                   ),
                 ),
                 const SizedBox(height: 8),
 
-                // Quantity Stepper Capsule
+                // Quantity Stepper Capsule with Blue Accents
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF1F3F5),
+                    color: const Color(0xFFEFF6FF),
                     borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: const Color(0xFFDBEAFE)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -96,7 +99,7 @@ class CartItem extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                         child: const Padding(
                           padding: EdgeInsets.all(4),
-                          child: Icon(Icons.remove, size: 16, color: Color(0xFF18181B)),
+                          child: Icon(Icons.remove, size: 16, color: primaryBlue),
                         ),
                       ),
                       Padding(
@@ -105,8 +108,8 @@ class CartItem extends StatelessWidget {
                           '$quantity',
                           style: const TextStyle(
                             fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: Color(0xFF18181B),
+                            fontWeight: FontWeight.w700,
+                            color: primaryBlue,
                           ),
                         ),
                       ),
@@ -115,7 +118,7 @@ class CartItem extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                         child: const Padding(
                           padding: EdgeInsets.all(4),
-                          child: Icon(Icons.add, size: 16, color: Color(0xFF18181B)),
+                          child: Icon(Icons.add, size: 16, color: primaryBlue),
                         ),
                       ),
                     ],
@@ -136,7 +139,7 @@ class CartItem extends StatelessWidget {
                 onPressed: onRemove,
                 icon: const Icon(
                   Icons.delete_outline_rounded,
-                  color: Color(0xFF9CA3AF),
+                  color: Color(0xFF94A3B8),
                   size: 20,
                 ),
               ),
@@ -146,7 +149,7 @@ class CartItem extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 14.5,
                   fontWeight: FontWeight.w700,
-                  color: Color(0xFF111827),
+                  color: primaryBlue,
                 ),
               ),
             ],

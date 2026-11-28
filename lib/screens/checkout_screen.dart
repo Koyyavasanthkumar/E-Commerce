@@ -21,7 +21,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   Widget build(BuildContext context) {
     const primaryEmerald = Color(0xFF176B50);
     const charcoalText = Color(0xFF252B28);
-    const secondaryText = Color(0xFF7B8580);
     final cart = context.watch<CartProvider>();
 
     return Scaffold(

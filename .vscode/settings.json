@@ -1,6 +1,0 @@
-{
-  "terminal.integrated.env.windows": {
-    "PATH": "${env:PATH};C:\\flutter\\bin"
-  },
-  "dart.flutterSdkPath": "C:\\flutter"
-}

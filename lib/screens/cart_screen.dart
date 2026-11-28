@@ -13,7 +13,7 @@ class CartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const primaryBlue = Color(0xFF1D4ED8);
+    const primaryRed = Color(0xFFDC2626);
     final cart = context.watch<CartProvider>();
 
     final cartProducts = cart.items.entries.map((entry) {
@@ -59,14 +59,14 @@ class CartScreen extends StatelessWidget {
                           width: 90,
                           height: 90,
                           decoration: const BoxDecoration(
-                            color: Color(0xFFEFF6FF),
+                            color: Color(0xFFFEF2F2),
                             shape: BoxShape.circle,
                           ),
                           child: const Center(
                             child: Icon(
                               Icons.shopping_bag_outlined,
                               size: 42,
-                              color: primaryBlue,
+                              color: primaryRed,
                             ),
                           ),
                         ),
@@ -91,7 +91,7 @@ class CartScreen extends StatelessWidget {
                         const SizedBox(height: 24),
                         ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: primaryBlue,
+                            backgroundColor: primaryRed,
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 28,
@@ -220,7 +220,7 @@ class CartScreen extends StatelessWidget {
                                   style: const TextStyle(
                                     fontSize: 22,
                                     fontWeight: FontWeight.w800,
-                                    color: primaryBlue,
+                                    color: primaryRed,
                                     letterSpacing: -0.5,
                                   ),
                                 ),
@@ -232,7 +232,7 @@ class CartScreen extends StatelessWidget {
                               height: 52,
                               child: ElevatedButton(
                                 style: ElevatedButton.styleFrom(
-                                  backgroundColor: primaryBlue,
+                                  backgroundColor: primaryRed,
                                   foregroundColor: Colors.white,
                                   elevation: 0,
                                   shape: RoundedRectangleBorder(
@@ -302,7 +302,7 @@ class CartScreen extends StatelessWidget {
           },
           elevation: 0,
           backgroundColor: Colors.transparent,
-          selectedItemColor: primaryBlue,
+          selectedItemColor: primaryRed,
           unselectedItemColor: const Color(0xFF64748B),
           selectedLabelStyle: const TextStyle(
             fontWeight: FontWeight.w700,
@@ -331,7 +331,7 @@ class CartScreen extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.all(3),
                         decoration: const BoxDecoration(
-                          color: primaryBlue,
+                          color: primaryRed,
                           shape: BoxShape.circle,
                         ),
                         constraints: const BoxConstraints(

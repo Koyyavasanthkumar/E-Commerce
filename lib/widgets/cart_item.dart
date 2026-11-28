@@ -40,7 +40,7 @@ class CartItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const primaryBlue = Color(0xFF1D4ED8);
+    const primaryRed = Color(0xFFDC2626);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -97,13 +97,13 @@ class CartItem extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
 
-                // Quantity Stepper Capsule with Blue Accents
+                // Quantity Stepper Capsule with Red Accents
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEFF6FF),
+                    color: const Color(0xFFFEF2F2),
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFDBEAFE)),
+                    border: Border.all(color: const Color(0xFFFECACA)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -113,7 +113,7 @@ class CartItem extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                         child: const Padding(
                           padding: EdgeInsets.all(4),
-                          child: Icon(Icons.remove, size: 16, color: primaryBlue),
+                          child: Icon(Icons.remove, size: 16, color: primaryRed),
                         ),
                       ),
                       Padding(
@@ -123,7 +123,7 @@ class CartItem extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
-                            color: primaryBlue,
+                            color: primaryRed,
                           ),
                         ),
                       ),
@@ -132,7 +132,7 @@ class CartItem extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                         child: const Padding(
                           padding: EdgeInsets.all(4),
-                          child: Icon(Icons.add, size: 16, color: primaryBlue),
+                          child: Icon(Icons.add, size: 16, color: primaryRed),
                         ),
                       ),
                     ],
@@ -163,7 +163,7 @@ class CartItem extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 14.5,
                   fontWeight: FontWeight.w700,
-                  color: primaryBlue,
+                  color: primaryRed,
                 ),
               ),
             ],

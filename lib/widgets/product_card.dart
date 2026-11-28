@@ -51,7 +51,7 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const primaryBlue = Color(0xFF1D4ED8);
+    const primaryRed = Color(0xFFDC2626);
 
     return Container(
       decoration: BoxDecoration(
@@ -77,7 +77,7 @@ class ProductCard extends StatelessWidget {
               child: Container(
                 width: double.infinity,
                 color: const Color(0xFFF1F5F9),
-                child: _buildProductImage(product.imageUrl, primaryBlue),
+                child: _buildProductImage(product.imageUrl, primaryRed),
               ),
             ),
           ),
@@ -100,18 +100,18 @@ class ProductCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: primaryBlue,
+              color: primaryRed,
             ),
           ),
           const SizedBox(height: 10),
 
-          // Add to Cart Button (Royal Blue)
+          // Add to Cart Button (Crimson Red)
           SizedBox(
             width: double.infinity,
             height: 38,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: primaryBlue,
+                backgroundColor: primaryRed,
                 foregroundColor: Colors.white,
                 elevation: 0,
                 padding: EdgeInsets.zero,

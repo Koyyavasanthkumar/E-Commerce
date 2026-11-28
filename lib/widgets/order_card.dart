@@ -36,9 +36,9 @@ class OrderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const primaryBlue = Color(0xFF1D4ED8);
-    Color statusBgColor = const Color(0xFFEFF6FF);
-    Color statusTextColor = primaryBlue;
+    const primaryRed = Color(0xFFDC2626);
+    Color statusBgColor = const Color(0xFFFEF2F2);
+    Color statusTextColor = primaryRed;
 
     if (order.status.toLowerCase() == 'delivered') {
       statusBgColor = const Color(0xFFDCFCE7);
@@ -163,7 +163,7 @@ class OrderCard extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
-                      color: primaryBlue,
+                      color: primaryRed,
                     ),
                   ),
                 ],
@@ -193,7 +193,7 @@ class OrderCard extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 16.5,
                   fontWeight: FontWeight.w800,
-                  color: primaryBlue,
+                  color: primaryRed,
                 ),
               ),
             ],

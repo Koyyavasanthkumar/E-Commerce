@@ -13,7 +13,7 @@ class OrderSuccessScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const primaryBlue = Color(0xFF1D4ED8);
+    const primaryRed = Color(0xFFDC2626);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
@@ -112,16 +112,16 @@ class OrderSuccessScreen extends StatelessWidget {
                                 vertical: 4,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFEFF6FF),
+                                color: const Color(0xFFFEF2F2),
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: const Color(0xFFDBEAFE)),
+                                border: Border.all(color: const Color(0xFFFECACA)),
                               ),
                               child: Text(
                                 order.status,
                                 style: const TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
-                                  color: primaryBlue,
+                                  color: primaryRed,
                                 ),
                               ),
                             ),
@@ -147,7 +147,7 @@ class OrderSuccessScreen extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 19,
                                 fontWeight: FontWeight.w800,
-                                color: primaryBlue,
+                                color: primaryRed,
                               ),
                             ),
                           ],
@@ -158,13 +158,13 @@ class OrderSuccessScreen extends StatelessWidget {
 
                   const SizedBox(height: 32),
 
-                  // Primary CTA: View My Orders (Royal Blue)
+                  // Primary CTA: View My Orders (Crimson Red)
                   SizedBox(
                     width: double.infinity,
                     height: 52,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: primaryBlue,
+                        backgroundColor: primaryRed,
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(

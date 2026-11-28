@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const primaryBlue = Color(0xFF1D4ED8); // Royal Blue
+    const primaryRed = Color(0xFFDC2626); // Crimson Red
     const lightBg = Color(0xFFF8FAFC); // Clean slate-50 background
 
     return MaterialApp(
@@ -36,9 +36,9 @@ class MyApp extends StatelessWidget {
         useMaterial3: true,
         scaffoldBackgroundColor: lightBg,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: primaryBlue,
-          primary: primaryBlue,
-          secondary: const Color(0xFF3B82F6),
+          seedColor: primaryRed,
+          primary: primaryRed,
+          secondary: const Color(0xFFEF4444),
           surface: Colors.white,
           surfaceTint: Colors.transparent,
         ),
@@ -67,7 +67,7 @@ class MyApp extends StatelessWidget {
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
-            backgroundColor: primaryBlue,
+            backgroundColor: primaryRed,
             foregroundColor: Colors.white,
             elevation: 0,
             shape: RoundedRectangleBorder(

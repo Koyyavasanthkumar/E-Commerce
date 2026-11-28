@@ -11,6 +11,29 @@ class OrderCard extends StatelessWidget {
     required this.order,
   });
 
+  Widget _buildItemThumbnail(String path) {
+    if (path.startsWith('http://') || path.startsWith('https://')) {
+      return Image.network(
+        path,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => const Icon(
+          Icons.image_outlined,
+          size: 16,
+          color: Color(0xFF94A3B8),
+        ),
+      );
+    }
+    return Image.asset(
+      path,
+      fit: BoxFit.cover,
+      errorBuilder: (_, __, ___) => const Icon(
+        Icons.image_outlined,
+        size: 16,
+        color: Color(0xFF94A3B8),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     const primaryBlue = Color(0xFF1D4ED8);
@@ -111,15 +134,7 @@ class OrderCard extends StatelessWidget {
                       width: 34,
                       height: 34,
                       color: const Color(0xFFF1F5F9),
-                      child: Image.network(
-                        product.imageUrl,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => const Icon(
-                          Icons.image_outlined,
-                          size: 16,
-                          color: Color(0xFF94A3B8),
-                        ),
-                      ),
+                      child: _buildItemThumbnail(product.imageUrl),
                     ),
                   ),
                   const SizedBox(width: 10),

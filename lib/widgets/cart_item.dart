@@ -17,6 +17,27 @@ class CartItem extends StatelessWidget {
     required this.onRemove,
   });
 
+  Widget _buildThumbnail(String path) {
+    if (path.startsWith('http://') || path.startsWith('https://')) {
+      return Image.network(
+        path,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => const Icon(
+          Icons.image_outlined,
+          color: Color(0xFF94A3B8),
+        ),
+      );
+    }
+    return Image.asset(
+      path,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) => const Icon(
+        Icons.image_outlined,
+        color: Color(0xFF94A3B8),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     const primaryBlue = Color(0xFF1D4ED8);
@@ -46,14 +67,7 @@ class CartItem extends StatelessWidget {
               width: 70,
               height: 70,
               color: const Color(0xFFF1F5F9),
-              child: Image.network(
-                product.imageUrl,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => const Icon(
-                  Icons.image_outlined,
-                  color: Color(0xFF94A3B8),
-                ),
-              ),
+              child: _buildThumbnail(product.imageUrl),
             ),
           ),
           const SizedBox(width: 14),

@@ -91,15 +91,27 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                       width: 44,
                                       height: 44,
                                       color: const Color(0xFFF1F5F9),
-                                      child: Image.network(
-                                        product.imageUrl,
-                                        fit: BoxFit.cover,
-                                        errorBuilder: (_, __, ___) => const Icon(
-                                          Icons.image_outlined,
-                                          size: 20,
-                                          color: Color(0xFF94A3B8),
-                                        ),
-                                      ),
+                                      child: product.imageUrl.startsWith('http')
+                                          ? Image.network(
+                                              product.imageUrl,
+                                              fit: BoxFit.cover,
+                                              errorBuilder: (_, __, ___) =>
+                                                  const Icon(
+                                                Icons.image_outlined,
+                                                size: 20,
+                                                color: Color(0xFF94A3B8),
+                                              ),
+                                            )
+                                          : Image.asset(
+                                              product.imageUrl,
+                                              fit: BoxFit.cover,
+                                              errorBuilder: (_, __, ___) =>
+                                                  const Icon(
+                                                Icons.image_outlined,
+                                                size: 20,
+                                                color: Color(0xFF94A3B8),
+                                              ),
+                                            ),
                                     ),
                                   ),
                                   const SizedBox(width: 12),

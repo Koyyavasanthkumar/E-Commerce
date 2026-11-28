@@ -11,6 +11,44 @@ class ProductCard extends StatelessWidget {
     required this.onAddToCart,
   });
 
+  Widget _buildProductImage(String path, Color primaryColor) {
+    if (path.startsWith('http://') || path.startsWith('https://')) {
+      return Image.network(
+        path,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) => _buildFallback(),
+        loadingBuilder: (context, child, loadingProgress) {
+          if (loadingProgress == null) return child;
+          return Center(
+            child: SizedBox(
+              width: 20,
+              height: 20,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: primaryColor,
+              ),
+            ),
+          );
+        },
+      );
+    }
+    return Image.asset(
+      path,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) => _buildFallback(),
+    );
+  }
+
+  Widget _buildFallback() {
+    return const Center(
+      child: Icon(
+        Icons.image_outlined,
+        color: Color(0xFF94A3B8),
+        size: 32,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     const primaryBlue = Color(0xFF1D4ED8);
@@ -39,36 +77,7 @@ class ProductCard extends StatelessWidget {
               child: Container(
                 width: double.infinity,
                 color: const Color(0xFFF1F5F9),
-                child: Image.network(
-                  product.imageUrl,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => Container(
-                    color: const Color(0xFFF1F5F9),
-                    child: const Center(
-                      child: Icon(
-                        Icons.image_outlined,
-                        color: Color(0xFF94A3B8),
-                        size: 32,
-                      ),
-                    ),
-                  ),
-                  loadingBuilder: (context, child, loadingProgress) {
-                    if (loadingProgress == null) return child;
-                    return Container(
-                      color: const Color(0xFFF1F5F9),
-                      child: const Center(
-                        child: SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: primaryBlue,
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
+                child: _buildProductImage(product.imageUrl, primaryBlue),
               ),
             ),
           ),

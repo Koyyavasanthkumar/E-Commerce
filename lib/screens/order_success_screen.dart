@@ -13,10 +13,10 @@ class OrderSuccessScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const emeraldSuccess = Color(0xFF059669); // Emerald Mint for Order Success Screen
+    const emeraldSuccess = Color(0xFF7A9A78); // Soft Creamy Pistachio
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF7FBF9),
+      backgroundColor: const Color(0xFFF7F9F4),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -31,13 +31,13 @@ class OrderSuccessScreen extends StatelessWidget {
                     width: 96,
                     height: 96,
                     decoration: const BoxDecoration(
-                      color: Color(0xFFDCFCE7),
+                      color: Color(0xFFEDF2EC),
                       shape: BoxShape.circle,
                     ),
                     child: const Center(
                       child: Icon(
                         Icons.check_circle_rounded,
-                        color: Color(0xFF16A34A),
+                        color: emeraldSuccess,
                         size: 56,
                       ),
                     ),
@@ -112,9 +112,9 @@ class OrderSuccessScreen extends StatelessWidget {
                                 vertical: 4,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFECFDF5),
+                                color: const Color(0xFFEDF2EC),
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: const Color(0xFFA7F3D0)),
+                                border: Border.all(color: const Color(0xFFD7E2D5)),
                               ),
                               child: Text(
                                 order.status,

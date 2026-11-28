@@ -26,8 +26,8 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const primaryGreen = Color(0xFF2D6A4F); // Creamy Sage Green
-    const lightCreamBg = Color(0xFFFAF9F5); // Warm Cream background
+    const primarySage = Color(0xFF6B8E78); // Soft Creamy Sage
+    const lightCreamBg = Color(0xFFFAF8F3); // Warm Cream background
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
@@ -36,9 +36,9 @@ class MyApp extends StatelessWidget {
         useMaterial3: true,
         scaffoldBackgroundColor: lightCreamBg,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: primaryGreen,
-          primary: primaryGreen,
-          secondary: const Color(0xFF52B788),
+          seedColor: primarySage,
+          primary: primarySage,
+          secondary: const Color(0xFF8CA895),
           surface: Colors.white,
           surfaceTint: Colors.transparent,
         ),
@@ -48,13 +48,13 @@ class MyApp extends StatelessWidget {
           elevation: 0,
           scrolledUnderElevation: 0,
           titleTextStyle: TextStyle(
-            color: Color(0xFF1B2420),
+            color: Color(0xFF2F3632),
             fontSize: 20,
             fontWeight: FontWeight.w700,
             letterSpacing: -0.3,
           ),
           iconTheme: IconThemeData(
-            color: Color(0xFF1B2420),
+            color: Color(0xFF2F3632),
           ),
         ),
         cardTheme: CardThemeData(
@@ -62,12 +62,12 @@ class MyApp extends StatelessWidget {
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: const BorderSide(color: Color(0xFFE6E4DC)),
+            side: const BorderSide(color: Color(0xFFE6E3DA)),
           ),
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
-            backgroundColor: primaryGreen,
+            backgroundColor: primarySage,
             foregroundColor: Colors.white,
             elevation: 0,
             shape: RoundedRectangleBorder(

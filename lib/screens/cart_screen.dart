@@ -13,7 +13,7 @@ class CartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const cartAccent = Color(0xFFC2593F); // Warm Terracotta for Cart Screen
+    const cartAccent = Color(0xFFA87C65); // Soft Creamy Mocha / Clay
     final cart = context.watch<CartProvider>();
 
     final cartProducts = cart.items.entries.map((entry) {
@@ -26,7 +26,7 @@ class CartScreen extends StatelessWidget {
     }).toList();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFAF8F5),
+      backgroundColor: const Color(0xFFFAF7F2),
       appBar: AppBar(
         title: const Text(
           'Shopping Cart',
@@ -59,7 +59,7 @@ class CartScreen extends StatelessWidget {
                           width: 90,
                           height: 90,
                           decoration: const BoxDecoration(
-                            color: Color(0xFFFDF0EC),
+                            color: Color(0xFFF4ECE6),
                             shape: BoxShape.circle,
                           ),
                           child: const Center(
@@ -195,7 +195,7 @@ class CartScreen extends StatelessWidget {
                                   style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w700,
-                                    color: Color(0xFF16A34A),
+                                    color: Color(0xFF6B8E78),
                                   ),
                                 ),
                               ],

@@ -51,16 +51,16 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const sageGreen = Color(0xFF2D6A4F);
+    const creamySage = Color(0xFF6B8E78);
 
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE6E4DC)),
+        border: Border.all(color: const Color(0xFFE6E3DA)),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF1B2420).withAlpha(8),
+            color: const Color(0xFF2F3632).withAlpha(6),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -77,7 +77,7 @@ class ProductCard extends StatelessWidget {
               child: Container(
                 width: double.infinity,
                 color: const Color(0xFFF3F1EA),
-                child: _buildProductImage(product.imageUrl, sageGreen),
+                child: _buildProductImage(product.imageUrl, creamySage),
               ),
             ),
           ),
@@ -91,7 +91,7 @@ class ProductCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 14.5,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF1B2420),
+              color: Color(0xFF2F3632),
             ),
           ),
           const SizedBox(height: 4),
@@ -100,18 +100,18 @@ class ProductCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: sageGreen,
+              color: creamySage,
             ),
           ),
           const SizedBox(height: 10),
 
-          // Add to Cart Button (Creamy Sage Green)
+          // Add to Cart Button (Soft Creamy Sage)
           SizedBox(
             width: double.infinity,
             height: 38,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: sageGreen,
+                backgroundColor: creamySage,
                 foregroundColor: Colors.white,
                 elevation: 0,
                 padding: EdgeInsets.zero,

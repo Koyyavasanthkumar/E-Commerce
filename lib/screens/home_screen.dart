@@ -37,7 +37,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const primaryGreen = Color(0xFF2D6A4F); // Creamy Sage Green
+    const primaryGreen = Color(0xFF6B8E78); // Soft Creamy Sage
     final cart = context.watch<CartProvider>();
 
     final filteredProducts = selectedCategory == 'All'
@@ -47,7 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
             .toList();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFAF9F5),
+      backgroundColor: const Color(0xFFFAF8F3),
       appBar: AppBar(
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -90,7 +90,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     title: Row(
                       children: const [
                         CircleAvatar(
-                          backgroundColor: Color(0xFFE8F3EE),
+                          backgroundColor: Color(0xFFEEF3EF),
                           child: Icon(
                             Icons.person_rounded,
                             color: primaryGreen,
@@ -191,10 +191,10 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFE8F3EE),
+                  color: const Color(0xFFEEF3EF),
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: const Color(0xFFC2DFD2),
+                    color: const Color(0xFFDCE5DF),
                     width: 1.2,
                   ),
                 ),
@@ -325,7 +325,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         children: [
                                           const Icon(
                                             Icons.check_circle_rounded,
-                                            color: Color(0xFF52B788),
+                                            color: Color(0xFF8CA895),
                                             size: 18,
                                           ),
                                           const SizedBox(width: 8),

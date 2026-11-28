@@ -36,16 +36,16 @@ class OrderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const ordersPlum = Color(0xFF5B4B8A);
-    Color statusBgColor = const Color(0xFFF2EFF9);
-    Color statusTextColor = ordersPlum;
+    const ordersMauve = Color(0xFF7D748C); // Soft Creamy Mauve
+    Color statusBgColor = const Color(0xFFEFECF4);
+    Color statusTextColor = ordersMauve;
 
     if (order.status.toLowerCase() == 'delivered') {
-      statusBgColor = const Color(0xFFDCFCE7);
-      statusTextColor = const Color(0xFF16A34A);
+      statusBgColor = const Color(0xFFEEF3EF);
+      statusTextColor = const Color(0xFF6B8E78);
     } else if (order.status.toLowerCase() == 'processing') {
-      statusBgColor = const Color(0xFFFEF3C7);
-      statusTextColor = const Color(0xFFD97706);
+      statusBgColor = const Color(0xFFF7F1E5);
+      statusTextColor = const Color(0xFFB08D57);
     }
 
     return Container(
@@ -163,7 +163,7 @@ class OrderCard extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
-                      color: ordersPlum,
+                      color: ordersMauve,
                     ),
                   ),
                 ],
@@ -185,7 +185,7 @@ class OrderCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF64748B),
+                  color: Color(0xFF757D78),
                 ),
               ),
               Text(
@@ -193,7 +193,7 @@ class OrderCard extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 16.5,
                   fontWeight: FontWeight.w800,
-                  color: ordersPlum,
+                  color: ordersMauve,
                 ),
               ),
             ],

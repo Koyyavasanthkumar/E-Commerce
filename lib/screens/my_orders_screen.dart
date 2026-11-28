@@ -11,12 +11,12 @@ class MyOrdersScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const ordersPlum = Color(0xFF5B4B8A); // Rich Plum for My Orders Screen
+    const ordersPlum = Color(0xFF7D748C); // Soft Creamy Mauve
     final orders = context.watch<OrderProvider>().orders;
     final cart = context.watch<CartProvider>();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F8FB),
+      backgroundColor: const Color(0xFFF9F7FA),
       appBar: AppBar(
         title: const Text(
           'My Orders',
@@ -49,7 +49,7 @@ class MyOrdersScreen extends StatelessWidget {
                           width: 90,
                           height: 90,
                           decoration: const BoxDecoration(
-                            color: Color(0xFFF2EFF9),
+                            color: Color(0xFFEFECF4),
                             shape: BoxShape.circle,
                           ),
                           child: const Center(

@@ -40,7 +40,7 @@ class CartItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const cartAccent = Color(0xFFC2593F); // Warm Terracotta for Cart
+    const cartAccent = Color(0xFFA87C65); // Soft Creamy Mocha / Clay for Cart
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -48,10 +48,10 @@ class CartItem extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFEAE3DD)),
+        border: Border.all(color: const Color(0xFFE6DBD3)),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF1B2420).withAlpha(6),
+            color: const Color(0xFF2F3632).withAlpha(6),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -66,7 +66,7 @@ class CartItem extends StatelessWidget {
             child: Container(
               width: 70,
               height: 70,
-              color: const Color(0xFFF5EFEA),
+              color: const Color(0xFFF4ECE6),
               child: _buildThumbnail(product.imageUrl),
             ),
           ),
@@ -84,7 +84,7 @@ class CartItem extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 14.5,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF1B2420),
+                    color: Color(0xFF2F3632),
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -92,18 +92,18 @@ class CartItem extends StatelessWidget {
                   '₹${product.price.toStringAsFixed(2)}',
                   style: const TextStyle(
                     fontSize: 13,
-                    color: Color(0xFF647069),
+                    color: Color(0xFF757D78),
                   ),
                 ),
                 const SizedBox(height: 8),
 
-                // Quantity Stepper Capsule with Terracotta Accents
+                // Quantity Stepper Capsule with Soft Creamy Clay Accents
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFDF0EC),
+                    color: const Color(0xFFF4ECE6),
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFF5CFC4)),
+                    border: Border.all(color: const Color(0xFFE2D3C8)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,

@@ -74,99 +74,136 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         toolbarHeight: 68,
         actions: [
-          // Highlighted My Orders Icon Button
-          Container(
-            margin: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
-            decoration: BoxDecoration(
-              color: const Color(0xFFEFF6FF),
-              borderRadius: BorderRadius.circular(10),
-              border: Border.all(color: const Color(0xFFBFDBFE), width: 1.2),
-            ),
-            child: IconButton(
-              tooltip: 'My Orders',
-              padding: const EdgeInsets.all(6),
-              constraints: const BoxConstraints(),
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const MyOrdersScreen(),
-                  ),
-                );
-              },
-              icon: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.receipt_long_rounded,
-                    color: primaryBlue,
-                    size: 20,
-                  ),
-                  SizedBox(width: 4),
-                  Text(
-                    'Orders',
-                    style: TextStyle(
-                      color: primaryBlue,
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  SizedBox(width: 2),
-                ],
-              ),
-            ),
-          ),
-
-          // Shopping Cart Button with Live Blue Badge
+          // User Profile Icon Button
           Padding(
-            padding: const EdgeInsets.only(right: 12, left: 2),
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                IconButton(
-                  tooltip: 'Shopping Cart',
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => const CartScreen(),
-                      ),
-                    );
-                  },
-                  icon: const Icon(
-                    Icons.shopping_bag_outlined,
-                    color: Color(0xFF0F172A),
-                    size: 25,
-                  ),
-                ),
-                if (cart.cartCount > 0)
-                  Positioned(
-                    right: 6,
-                    top: 6,
-                    child: Container(
-                      padding: const EdgeInsets.all(4),
-                      decoration: const BoxDecoration(
-                        color: primaryBlue,
-                        shape: BoxShape.circle,
-                      ),
-                      constraints: const BoxConstraints(
-                        minWidth: 18,
-                        minHeight: 18,
-                      ),
-                      child: Center(
-                        child: Text(
-                          '${cart.cartCount}',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 10,
-                            fontWeight: FontWeight.bold,
-                            height: 1,
+            padding: const EdgeInsets.only(right: 16),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(20),
+              onTap: () {
+                showDialog(
+                  context: context,
+                  builder: (context) => AlertDialog(
+                    backgroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                    title: Row(
+                      children: const [
+                        CircleAvatar(
+                          backgroundColor: Color(0xFFEFF6FF),
+                          child: Icon(
+                            Icons.person_rounded,
+                            color: primaryBlue,
+                          ),
+                        ),
+                        SizedBox(width: 12),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'My Account',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                                color: Color(0xFF0F172A),
+                              ),
+                            ),
+                            Text(
+                              'customer@ecommerce.com',
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Color(0xFF64748B),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    content: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          leading: const Icon(
+                            Icons.receipt_long_rounded,
+                            color: primaryBlue,
+                          ),
+                          title: const Text(
+                            'My Orders',
+                            style: TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                          trailing: const Icon(
+                            Icons.arrow_forward_ios_rounded,
+                            size: 14,
+                          ),
+                          onTap: () {
+                            Navigator.pop(context);
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const MyOrdersScreen(),
+                              ),
+                            );
+                          },
+                        ),
+                        const Divider(color: Color(0xFFF1F5F9)),
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          leading: const Icon(
+                            Icons.shopping_bag_outlined,
+                            color: primaryBlue,
+                          ),
+                          title: const Text(
+                            'Shopping Cart',
+                            style: TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                          trailing: const Icon(
+                            Icons.arrow_forward_ios_rounded,
+                            size: 14,
+                          ),
+                          onTap: () {
+                            Navigator.pop(context);
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => const CartScreen(),
+                              ),
+                            );
+                          },
+                        ),
+                      ],
+                    ),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text(
+                          'Close',
+                          style: TextStyle(
+                            color: primaryBlue,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
-                    ),
+                    ],
                   ),
-              ],
+                );
+              },
+              child: Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFEFF6FF),
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: const Color(0xFFBFDBFE),
+                    width: 1.2,
+                  ),
+                ),
+                child: const Icon(
+                  Icons.person_rounded,
+                  color: primaryBlue,
+                  size: 22,
+                ),
+              ),
             ),
           ),
         ],

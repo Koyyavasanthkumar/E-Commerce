@@ -51,16 +51,17 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const creamySage = Color(0xFF6B8E78);
+    const primaryEmerald = Color(0xFF176B50);
+    const charcoalText = Color(0xFF252B28);
 
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE6E3DA)),
+        border: Border.all(color: const Color(0xFFDCEDE4)),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF2F3632).withAlpha(6),
+            color: charcoalText.withAlpha(8),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -76,8 +77,8 @@ class ProductCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               child: Container(
                 width: double.infinity,
-                color: const Color(0xFFF3F1EA),
-                child: _buildProductImage(product.imageUrl, creamySage),
+                color: const Color(0xFFF3F7F4),
+                child: _buildProductImage(product.imageUrl, primaryEmerald),
               ),
             ),
           ),
@@ -91,7 +92,7 @@ class ProductCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 14.5,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF2F3632),
+              color: charcoalText,
             ),
           ),
           const SizedBox(height: 4),
@@ -100,18 +101,18 @@ class ProductCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: creamySage,
+              color: primaryEmerald,
             ),
           ),
           const SizedBox(height: 10),
 
-          // Add to Cart Button (Soft Creamy Sage)
+          // Add to Cart Button (Emerald)
           SizedBox(
             width: double.infinity,
             height: 38,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: creamySage,
+                backgroundColor: primaryEmerald,
                 foregroundColor: Colors.white,
                 elevation: 0,
                 padding: EdgeInsets.zero,

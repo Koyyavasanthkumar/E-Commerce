@@ -11,26 +11,29 @@ class MyOrdersScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const ordersPlum = Color(0xFF7D748C); // Soft Creamy Mauve
+    const primaryEmerald = Color(0xFF176B50);
+    const charcoalText = Color(0xFF252B28);
+    const secondaryText = Color(0xFF7B8580);
     final orders = context.watch<OrderProvider>().orders;
     final cart = context.watch<CartProvider>();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F7FA),
+      backgroundColor: const Color(0xFFF3F7F4),
       appBar: AppBar(
+        backgroundColor: Colors.white,
         title: const Text(
           'My Orders',
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.w700,
-            color: Color(0xFF0F172A),
+            color: charcoalText,
           ),
         ),
         leading: IconButton(
           icon: const Icon(
             Icons.arrow_back_ios_new_rounded,
             size: 20,
-            color: Color(0xFF0F172A),
+            color: charcoalText,
           ),
           onPressed: () => Navigator.pop(context),
         ),
@@ -49,14 +52,14 @@ class MyOrdersScreen extends StatelessWidget {
                           width: 90,
                           height: 90,
                           decoration: const BoxDecoration(
-                            color: Color(0xFFEFECF4),
+                            color: Color(0xFFDCEDE4),
                             shape: BoxShape.circle,
                           ),
                           child: const Center(
                             child: Icon(
                               Icons.receipt_long_outlined,
                               size: 42,
-                              color: ordersPlum,
+                              color: primaryEmerald,
                             ),
                           ),
                         ),
@@ -66,7 +69,7 @@ class MyOrdersScreen extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF1B2420),
+                            color: charcoalText,
                           ),
                         ),
                         const SizedBox(height: 8),
@@ -75,14 +78,14 @@ class MyOrdersScreen extends StatelessWidget {
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 14,
-                            color: Color(0xFF647069),
+                            color: secondaryText,
                             height: 1.4,
                           ),
                         ),
                         const SizedBox(height: 24),
                         ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: ordersPlum,
+                            backgroundColor: primaryEmerald,
                             foregroundColor: Colors.white,
                             padding: const EdgeInsets.symmetric(
                               horizontal: 28,
@@ -121,7 +124,7 @@ class MyOrdersScreen extends StatelessWidget {
             ),
           ],
           border: const Border(
-            top: BorderSide(color: Color(0xFFE2E8F0), width: 1),
+            top: BorderSide(color: Color(0xFFDCEDE4), width: 1),
           ),
         ),
         child: BottomNavigationBar(
@@ -138,8 +141,8 @@ class MyOrdersScreen extends StatelessWidget {
           },
           elevation: 0,
           backgroundColor: Colors.transparent,
-          selectedItemColor: ordersPlum,
-          unselectedItemColor: const Color(0xFF647069),
+          selectedItemColor: primaryEmerald,
+          unselectedItemColor: secondaryText,
           selectedLabelStyle: const TextStyle(
             fontWeight: FontWeight.w700,
             fontSize: 12,
@@ -167,7 +170,7 @@ class MyOrdersScreen extends StatelessWidget {
                       child: Container(
                         padding: const EdgeInsets.all(3),
                         decoration: const BoxDecoration(
-                          color: ordersPlum,
+                          color: primaryEmerald,
                           shape: BoxShape.circle,
                         ),
                         constraints: const BoxConstraints(

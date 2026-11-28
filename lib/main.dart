@@ -26,49 +26,51 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const primarySage = Color(0xFF6B8E78); // Soft Creamy Sage
-    const lightCreamBg = Color(0xFFFAF8F3); // Warm Cream background
+    const primaryEmerald = Color(0xFF176B50); // Primary – Emerald
+    const softGreenBg = Color(0xFFF3F7F4); // Background – Soft Green
+    const surfaceWhite = Color(0xFFFFFFFF); // Surface – White
+    const charcoalText = Color(0xFF252B28); // Text – Charcoal
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'E-Commerce',
       theme: ThemeData(
         useMaterial3: true,
-        scaffoldBackgroundColor: lightCreamBg,
+        scaffoldBackgroundColor: softGreenBg,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: primarySage,
-          primary: primarySage,
-          secondary: const Color(0xFF8CA895),
-          surface: Colors.white,
+          seedColor: primaryEmerald,
+          primary: primaryEmerald,
+          secondary: const Color(0xFFDCEDE4),
+          surface: surfaceWhite,
           surfaceTint: Colors.transparent,
         ),
         appBarTheme: const AppBarTheme(
-          backgroundColor: lightCreamBg,
+          backgroundColor: surfaceWhite,
           surfaceTintColor: Colors.transparent,
           elevation: 0,
           scrolledUnderElevation: 0,
           titleTextStyle: TextStyle(
-            color: Color(0xFF2F3632),
+            color: charcoalText,
             fontSize: 20,
             fontWeight: FontWeight.w700,
             letterSpacing: -0.3,
           ),
           iconTheme: IconThemeData(
-            color: Color(0xFF2F3632),
+            color: charcoalText,
           ),
         ),
         cardTheme: CardThemeData(
-          color: Colors.white,
+          color: surfaceWhite,
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: const BorderSide(color: Color(0xFFE6E3DA)),
+            side: const BorderSide(color: Color(0xFFDCEDE4)),
           ),
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
-            backgroundColor: primarySage,
-            foregroundColor: Colors.white,
+            backgroundColor: primaryEmerald,
+            foregroundColor: surfaceWhite,
             elevation: 0,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),

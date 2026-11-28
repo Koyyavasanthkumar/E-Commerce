@@ -37,7 +37,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const primaryGreen = Color(0xFF6B8E78); // Soft Creamy Sage
+    const primaryEmerald = Color(0xFF176B50);
+    const charcoalText = Color(0xFF252B28);
+    const secondaryText = Color(0xFF7B8580);
     final cart = context.watch<CartProvider>();
 
     final filteredProducts = selectedCategory == 'All'
@@ -47,8 +49,9 @@ class _HomeScreenState extends State<HomeScreen> {
             .toList();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFAF8F3),
+      backgroundColor: const Color(0xFFF3F7F4),
       appBar: AppBar(
+        backgroundColor: Colors.white,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: const [
@@ -57,7 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.w800,
-                color: Color(0xFF0F172A),
+                color: charcoalText,
                 letterSpacing: -0.5,
               ),
             ),
@@ -67,7 +70,7 @@ class _HomeScreenState extends State<HomeScreen> {
               style: TextStyle(
                 fontSize: 12.5,
                 fontWeight: FontWeight.w400,
-                color: Color(0xFF64748B),
+                color: secondaryText,
               ),
             ),
           ],
@@ -90,10 +93,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     title: Row(
                       children: const [
                         CircleAvatar(
-                          backgroundColor: Color(0xFFEEF3EF),
+                          backgroundColor: Color(0xFFDCEDE4),
                           child: Icon(
                             Icons.person_rounded,
-                            color: primaryGreen,
+                            color: primaryEmerald,
                           ),
                         ),
                         SizedBox(width: 12),
@@ -105,14 +108,14 @@ class _HomeScreenState extends State<HomeScreen> {
                               style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF0F172A),
+                                color: charcoalText,
                               ),
                             ),
                             Text(
                               'customer@ecommerce.com',
                               style: TextStyle(
                                 fontSize: 12,
-                                color: Color(0xFF64748B),
+                                color: secondaryText,
                               ),
                             ),
                           ],
@@ -126,15 +129,19 @@ class _HomeScreenState extends State<HomeScreen> {
                           contentPadding: EdgeInsets.zero,
                           leading: const Icon(
                             Icons.receipt_long_rounded,
-                            color: primaryGreen,
+                            color: primaryEmerald,
                           ),
                           title: const Text(
                             'My Orders',
-                            style: TextStyle(fontWeight: FontWeight.w600),
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              color: charcoalText,
+                            ),
                           ),
                           trailing: const Icon(
                             Icons.arrow_forward_ios_rounded,
                             size: 14,
+                            color: secondaryText,
                           ),
                           onTap: () {
                             Navigator.pop(context);
@@ -146,20 +153,24 @@ class _HomeScreenState extends State<HomeScreen> {
                             );
                           },
                         ),
-                        const Divider(color: Color(0xFFF1F5F9)),
+                        const Divider(color: Color(0xFFF3F7F4)),
                         ListTile(
                           contentPadding: EdgeInsets.zero,
                           leading: const Icon(
                             Icons.shopping_bag_outlined,
-                            color: primaryGreen,
+                            color: primaryEmerald,
                           ),
                           title: const Text(
                             'Shopping Cart',
-                            style: TextStyle(fontWeight: FontWeight.w600),
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              color: charcoalText,
+                            ),
                           ),
                           trailing: const Icon(
                             Icons.arrow_forward_ios_rounded,
                             size: 14,
+                            color: secondaryText,
                           ),
                           onTap: () {
                             Navigator.pop(context);
@@ -179,7 +190,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: const Text(
                           'Close',
                           style: TextStyle(
-                            color: primaryGreen,
+                            color: primaryEmerald,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -191,16 +202,12 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEEF3EF),
+                  color: const Color(0xFFDCEDE4),
                   shape: BoxShape.circle,
-                  border: Border.all(
-                    color: const Color(0xFFDCE5DF),
-                    width: 1.2,
-                  ),
                 ),
                 child: const Icon(
                   Icons.person_rounded,
-                  color: primaryGreen,
+                  color: primaryEmerald,
                   size: 22,
                 ),
               ),
@@ -242,13 +249,13 @@ class _HomeScreenState extends State<HomeScreen> {
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? primaryGreen
-                              : const Color(0xFFF0EFE9),
+                              ? primaryEmerald
+                              : Colors.white,
                           borderRadius: BorderRadius.circular(20),
                           border: Border.all(
                             color: isSelected
-                                ? primaryGreen
-                                : const Color(0xFFE6E4DC),
+                                ? primaryEmerald
+                                : const Color(0xFFDCEDE4),
                           ),
                         ),
                         child: Text(
@@ -259,7 +266,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 isSelected ? FontWeight.w600 : FontWeight.w500,
                             color: isSelected
                                 ? Colors.white
-                                : const Color(0xFF475569),
+                                : secondaryText,
                           ),
                         ),
                       ),
@@ -317,7 +324,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
                                       behavior: SnackBarBehavior.floating,
-                                      backgroundColor: const Color(0xFF0F172A),
+                                      backgroundColor: charcoalText,
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(10),
                                       ),
@@ -325,7 +332,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                         children: [
                                           const Icon(
                                             Icons.check_circle_rounded,
-                                            color: Color(0xFF8CA895),
+                                            color: Color(0xFFDCEDE4),
                                             size: 18,
                                           ),
                                           const SizedBox(width: 8),
@@ -364,7 +371,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
           border: const Border(
-            top: BorderSide(color: Color(0xFFE6E4DC), width: 1),
+            top: BorderSide(color: Color(0xFFDCEDE4), width: 1),
           ),
         ),
         child: BottomNavigationBar(
@@ -372,8 +379,8 @@ class _HomeScreenState extends State<HomeScreen> {
           onTap: _onBottomNavTapped,
           elevation: 0,
           backgroundColor: Colors.transparent,
-          selectedItemColor: primaryGreen,
-          unselectedItemColor: const Color(0xFF647069),
+          selectedItemColor: primaryEmerald,
+          unselectedItemColor: secondaryText,
           selectedLabelStyle: const TextStyle(
             fontWeight: FontWeight.w700,
             fontSize: 12,
@@ -401,7 +408,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: Container(
                         padding: const EdgeInsets.all(3),
                         decoration: const BoxDecoration(
-                          color: primaryGreen,
+                          color: primaryEmerald,
                           shape: BoxShape.circle,
                         ),
                         constraints: const BoxConstraints(
@@ -432,7 +439,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       child: Container(
                         padding: const EdgeInsets.all(3),
                         decoration: const BoxDecoration(
-                          color: primaryGreen,
+                          color: primaryEmerald,
                           shape: BoxShape.circle,
                         ),
                         constraints: const BoxConstraints(

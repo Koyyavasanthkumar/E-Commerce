@@ -40,7 +40,9 @@ class CartItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const cartAccent = Color(0xFFA87C65); // Soft Creamy Mocha / Clay for Cart
+    const primaryEmerald = Color(0xFF176B50);
+    const charcoalText = Color(0xFF252B28);
+    const secondaryText = Color(0xFF7B8580);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -48,10 +50,10 @@ class CartItem extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE6DBD3)),
+        border: Border.all(color: const Color(0xFFDCEDE4)),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF2F3632).withAlpha(6),
+            color: charcoalText.withAlpha(6),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -66,7 +68,7 @@ class CartItem extends StatelessWidget {
             child: Container(
               width: 70,
               height: 70,
-              color: const Color(0xFFF4ECE6),
+              color: const Color(0xFFF3F7F4),
               child: _buildThumbnail(product.imageUrl),
             ),
           ),
@@ -84,7 +86,7 @@ class CartItem extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 14.5,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF2F3632),
+                    color: charcoalText,
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -92,18 +94,17 @@ class CartItem extends StatelessWidget {
                   '₹${product.price.toStringAsFixed(2)}',
                   style: const TextStyle(
                     fontSize: 13,
-                    color: Color(0xFF757D78),
+                    color: secondaryText,
                   ),
                 ),
                 const SizedBox(height: 8),
 
-                // Quantity Stepper Capsule with Soft Creamy Clay Accents
+                // Quantity Stepper Capsule with Mint Highlight
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFF4ECE6),
+                    color: const Color(0xFFDCEDE4),
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFE2D3C8)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -113,7 +114,7 @@ class CartItem extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                         child: const Padding(
                           padding: EdgeInsets.all(4),
-                          child: Icon(Icons.remove, size: 16, color: cartAccent),
+                          child: Icon(Icons.remove, size: 16, color: primaryEmerald),
                         ),
                       ),
                       Padding(
@@ -123,7 +124,7 @@ class CartItem extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
-                            color: cartAccent,
+                            color: primaryEmerald,
                           ),
                         ),
                       ),
@@ -132,7 +133,7 @@ class CartItem extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                         child: const Padding(
                           padding: EdgeInsets.all(4),
-                          child: Icon(Icons.add, size: 16, color: cartAccent),
+                          child: Icon(Icons.add, size: 16, color: primaryEmerald),
                         ),
                       ),
                     ],
@@ -153,7 +154,7 @@ class CartItem extends StatelessWidget {
                 onPressed: onRemove,
                 icon: const Icon(
                   Icons.delete_outline_rounded,
-                  color: Color(0xFF94A3B8),
+                  color: secondaryText,
                   size: 20,
                 ),
               ),
@@ -163,7 +164,7 @@ class CartItem extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 14.5,
                   fontWeight: FontWeight.w700,
-                  color: cartAccent,
+                  color: primaryEmerald,
                 ),
               ),
             ],

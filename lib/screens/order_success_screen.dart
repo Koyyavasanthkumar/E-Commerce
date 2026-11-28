@@ -13,10 +13,12 @@ class OrderSuccessScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const emeraldSuccess = Color(0xFF7A9A78); // Soft Creamy Pistachio
+    const primaryEmerald = Color(0xFF176B50);
+    const charcoalText = Color(0xFF252B28);
+    const secondaryText = Color(0xFF7B8580);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F9F4),
+      backgroundColor: const Color(0xFFF3F7F4),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -31,13 +33,13 @@ class OrderSuccessScreen extends StatelessWidget {
                     width: 96,
                     height: 96,
                     decoration: const BoxDecoration(
-                      color: Color(0xFFEDF2EC),
+                      color: Color(0xFFDCEDE4),
                       shape: BoxShape.circle,
                     ),
                     child: const Center(
                       child: Icon(
                         Icons.check_circle_rounded,
-                        color: emeraldSuccess,
+                        color: primaryEmerald,
                         size: 56,
                       ),
                     ),
@@ -49,7 +51,7 @@ class OrderSuccessScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
-                      color: Color(0xFF0F172A),
+                      color: charcoalText,
                       letterSpacing: -0.5,
                     ),
                   ),
@@ -59,7 +61,7 @@ class OrderSuccessScreen extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 14,
-                      color: Color(0xFF64748B),
+                      color: secondaryText,
                       height: 1.4,
                     ),
                   ),
@@ -112,16 +114,15 @@ class OrderSuccessScreen extends StatelessWidget {
                                 vertical: 4,
                               ),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFEDF2EC),
+                                color: const Color(0xFFDCEDE4),
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: const Color(0xFFD7E2D5)),
                               ),
                               child: Text(
                                 order.status,
                                 style: const TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w700,
-                                  color: emeraldSuccess,
+                                  color: primaryEmerald,
                                 ),
                               ),
                             ),
@@ -129,7 +130,7 @@ class OrderSuccessScreen extends StatelessWidget {
                         ),
                         const Padding(
                           padding: EdgeInsets.symmetric(vertical: 10),
-                          child: Divider(color: Color(0xFFF1F5F9), height: 1),
+                          child: Divider(color: Color(0xFFF3F7F4), height: 1),
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -139,7 +140,7 @@ class OrderSuccessScreen extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
-                                color: Color(0xFF0F172A),
+                                color: charcoalText,
                               ),
                             ),
                             Text(
@@ -147,7 +148,7 @@ class OrderSuccessScreen extends StatelessWidget {
                               style: const TextStyle(
                                 fontSize: 19,
                                 fontWeight: FontWeight.w800,
-                                color: emeraldSuccess,
+                                color: primaryEmerald,
                               ),
                             ),
                           ],
@@ -158,13 +159,13 @@ class OrderSuccessScreen extends StatelessWidget {
 
                   const SizedBox(height: 32),
 
-                  // Primary CTA: View My Orders (Emerald Mint)
+                  // Primary CTA: View My Orders (Emerald)
                   SizedBox(
                     width: double.infinity,
                     height: 52,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: emeraldSuccess,
+                        backgroundColor: primaryEmerald,
                         foregroundColor: Colors.white,
                         elevation: 0,
                         shape: RoundedRectangleBorder(

@@ -36,16 +36,18 @@ class OrderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const ordersMauve = Color(0xFF7D748C); // Soft Creamy Mauve
-    Color statusBgColor = const Color(0xFFEFECF4);
-    Color statusTextColor = ordersMauve;
+    const primaryEmerald = Color(0xFF176B50);
+    const charcoalText = Color(0xFF252B28);
+    const secondaryText = Color(0xFF7B8580);
+    Color statusBgColor = const Color(0xFFDCEDE4);
+    Color statusTextColor = primaryEmerald;
 
     if (order.status.toLowerCase() == 'delivered') {
-      statusBgColor = const Color(0xFFEEF3EF);
-      statusTextColor = const Color(0xFF6B8E78);
+      statusBgColor = const Color(0xFFDCEDE4);
+      statusTextColor = primaryEmerald;
     } else if (order.status.toLowerCase() == 'processing') {
-      statusBgColor = const Color(0xFFF7F1E5);
-      statusTextColor = const Color(0xFFB08D57);
+      statusBgColor = const Color(0xFFF3F7F4);
+      statusTextColor = secondaryText;
     }
 
     return Container(
@@ -53,10 +55,10 @@ class OrderCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: const Color(0xFFDCEDE4)),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0F172A).withAlpha(6),
+            color: charcoalText.withAlpha(6),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -79,7 +81,7 @@ class OrderCard extends StatelessWidget {
                       style: const TextStyle(
                         fontSize: 14.5,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF0F172A),
+                        color: charcoalText,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -87,7 +89,7 @@ class OrderCard extends StatelessWidget {
                       '${order.orderDate.day}/${order.orderDate.month}/${order.orderDate.year} • ${order.paymentMethod}',
                       style: const TextStyle(
                         fontSize: 12,
-                        color: Color(0xFF64748B),
+                        color: secondaryText,
                       ),
                     ),
                   ],
@@ -163,7 +165,7 @@ class OrderCard extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
-                      color: ordersMauve,
+                      color: primaryEmerald,
                     ),
                   ),
                 ],
@@ -173,7 +175,7 @@ class OrderCard extends StatelessWidget {
 
           const Padding(
             padding: EdgeInsets.symmetric(vertical: 10),
-            child: Divider(color: Color(0xFFF1F5F9), height: 1),
+            child: Divider(color: Color(0xFFF3F7F4), height: 1),
           ),
 
           // Total Amount Footer
@@ -185,7 +187,7 @@ class OrderCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.w600,
-                  color: Color(0xFF757D78),
+                  color: secondaryText,
                 ),
               ),
               Text(
@@ -193,7 +195,7 @@ class OrderCard extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 16.5,
                   fontWeight: FontWeight.w800,
-                  color: ordersMauve,
+                  color: primaryEmerald,
                 ),
               ),
             ],

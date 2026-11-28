@@ -1,0 +1,188 @@
+import 'package:flutter/material.dart';
+
+import '../data/dummy_products.dart';
+import '../models/order.dart';
+
+class OrderCard extends StatelessWidget {
+  final Order order;
+
+  const OrderCard({
+    super.key,
+    required this.order,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    Color statusBgColor = const Color(0xFFEFF6FF);
+    Color statusTextColor = const Color(0xFF1D4ED8);
+
+    if (order.status.toLowerCase() == 'delivered') {
+      statusBgColor = const Color(0xFFDCFCE7);
+      statusTextColor = const Color(0xFF16A34A);
+    } else if (order.status.toLowerCase() == 'processing') {
+      statusBgColor = const Color(0xFFFEF3C7);
+      statusTextColor = const Color(0xFFD97706);
+    }
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: const Color(0xFFF1F3F5)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withAlpha(4),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Order Header
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      order.orderId,
+                      style: const TextStyle(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF111827),
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${order.orderDate.day}/${order.orderDate.month}/${order.orderDate.year} • ${order.paymentMethod}',
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Color(0xFF71717A),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                decoration: BoxDecoration(
+                  color: statusBgColor,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Text(
+                  order.status,
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: statusTextColor,
+                  ),
+                ),
+              ),
+            ],
+          ),
+
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 12),
+            child: Divider(color: Color(0xFFF1F3F5), height: 1),
+          ),
+
+          // Products Ordered Preview
+          ...order.items.entries.map((entry) {
+            final product = dummyProducts.firstWhere(
+              (p) => p.id == entry.key,
+              orElse: () => dummyProducts.first,
+            );
+
+            return Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: Row(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: Container(
+                      width: 32,
+                      height: 32,
+                      color: const Color(0xFFF4F4F5),
+                      child: Image.network(
+                        product.imageUrl,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => const Icon(
+                          Icons.image_outlined,
+                          size: 16,
+                          color: Color(0xFFA1A1AA),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      product.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: Color(0xFF18181B),
+                      ),
+                    ),
+                  ),
+                  Text(
+                    'Qty: ${entry.value}',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Color(0xFF71717A),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Text(
+                    '₹${(product.price * entry.value).toStringAsFixed(2)}',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF111827),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }),
+
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 10),
+            child: Divider(color: Color(0xFFF1F3F5), height: 1),
+          ),
+
+          // Total Amount Footer
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                'Total Amount',
+                style: TextStyle(
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w600,
+                  color: Color(0xFF71717A),
+                ),
+              ),
+              Text(
+                '₹${order.totalAmount.toStringAsFixed(2)}',
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                  color: Color(0xFF111827),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

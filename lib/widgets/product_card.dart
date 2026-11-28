@@ -51,16 +51,16 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const primaryRed = Color(0xFFDC2626);
+    const sageGreen = Color(0xFF2D6A4F);
 
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: const Color(0xFFE6E4DC)),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0F172A).withAlpha(8),
+            color: const Color(0xFF1B2420).withAlpha(8),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -76,8 +76,8 @@ class ProductCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
               child: Container(
                 width: double.infinity,
-                color: const Color(0xFFF1F5F9),
-                child: _buildProductImage(product.imageUrl, primaryRed),
+                color: const Color(0xFFF3F1EA),
+                child: _buildProductImage(product.imageUrl, sageGreen),
               ),
             ),
           ),
@@ -91,7 +91,7 @@ class ProductCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 14.5,
               fontWeight: FontWeight.w600,
-              color: Color(0xFF0F172A),
+              color: Color(0xFF1B2420),
             ),
           ),
           const SizedBox(height: 4),
@@ -100,18 +100,18 @@ class ProductCard extends StatelessWidget {
             style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w700,
-              color: primaryRed,
+              color: sageGreen,
             ),
           ),
           const SizedBox(height: 10),
 
-          // Add to Cart Button (Crimson Red)
+          // Add to Cart Button (Creamy Sage Green)
           SizedBox(
             width: double.infinity,
             height: 38,
             child: ElevatedButton(
               style: ElevatedButton.styleFrom(
-                backgroundColor: primaryRed,
+                backgroundColor: sageGreen,
                 foregroundColor: Colors.white,
                 elevation: 0,
                 padding: EdgeInsets.zero,

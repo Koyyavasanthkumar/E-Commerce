@@ -26,35 +26,35 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const primaryRed = Color(0xFFDC2626); // Crimson Red
-    const lightBg = Color(0xFFF8FAFC); // Clean slate-50 background
+    const primaryGreen = Color(0xFF2D6A4F); // Creamy Sage Green
+    const lightCreamBg = Color(0xFFFAF9F5); // Warm Cream background
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'E-Commerce',
       theme: ThemeData(
         useMaterial3: true,
-        scaffoldBackgroundColor: lightBg,
+        scaffoldBackgroundColor: lightCreamBg,
         colorScheme: ColorScheme.fromSeed(
-          seedColor: primaryRed,
-          primary: primaryRed,
-          secondary: const Color(0xFFEF4444),
+          seedColor: primaryGreen,
+          primary: primaryGreen,
+          secondary: const Color(0xFF52B788),
           surface: Colors.white,
           surfaceTint: Colors.transparent,
         ),
         appBarTheme: const AppBarTheme(
-          backgroundColor: lightBg,
+          backgroundColor: lightCreamBg,
           surfaceTintColor: Colors.transparent,
           elevation: 0,
           scrolledUnderElevation: 0,
           titleTextStyle: TextStyle(
-            color: Color(0xFF0F172A),
+            color: Color(0xFF1B2420),
             fontSize: 20,
             fontWeight: FontWeight.w700,
             letterSpacing: -0.3,
           ),
           iconTheme: IconThemeData(
-            color: Color(0xFF0F172A),
+            color: Color(0xFF1B2420),
           ),
         ),
         cardTheme: CardThemeData(
@@ -62,12 +62,12 @@ class MyApp extends StatelessWidget {
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: const BorderSide(color: Color(0xFFE2E8F0)),
+            side: const BorderSide(color: Color(0xFFE6E4DC)),
           ),
         ),
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
-            backgroundColor: primaryRed,
+            backgroundColor: primaryGreen,
             foregroundColor: Colors.white,
             elevation: 0,
             shape: RoundedRectangleBorder(

@@ -19,11 +19,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const primaryRed = Color(0xFFDC2626);
+    const checkoutTeal = Color(0xFF0F766E); // Deep Teal for Checkout Screen
     final cart = context.watch<CartProvider>();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: const Color(0xFFF6FAF9),
       appBar: AppBar(
         title: const Text(
           'Checkout',
@@ -144,7 +144,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                     style: const TextStyle(
                                       fontSize: 13.5,
                                       fontWeight: FontWeight.w700,
-                                      color: primaryRed,
+                                      color: checkoutTeal,
                                     ),
                                   ),
                                 ],
@@ -180,12 +180,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             Container(
                               padding: const EdgeInsets.all(10),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFFEF2F2),
+                                color: const Color(0xFFE6F4F3),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: const Icon(
                                 Icons.local_shipping_outlined,
-                                color: primaryRed,
+                                color: checkoutTeal,
                                 size: 22,
                               ),
                             ),
@@ -243,7 +243,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         subtitle: 'Pay with cash at your doorstep',
                         icon: Icons.payments_outlined,
                         value: 'Cash on Delivery',
-                        primaryRed: primaryRed,
+                        accentColor: checkoutTeal,
                       ),
                       const SizedBox(height: 10),
                       _buildPaymentCard(
@@ -251,7 +251,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         subtitle: 'Instant simulated payment via Google Pay, PhonePe, Paytm',
                         icon: Icons.account_balance_wallet_outlined,
                         value: 'UPI',
-                        primaryRed: primaryRed,
+                        accentColor: checkoutTeal,
                       ),
 
                       const SizedBox(height: 20),
@@ -327,7 +327,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                   style: const TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.w800,
-                                    color: primaryRed,
+                                    color: checkoutTeal,
                                     letterSpacing: -0.3,
                                   ),
                                 ),
@@ -345,7 +345,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         height: 52,
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: primaryRed,
+                            backgroundColor: checkoutTeal,
                             foregroundColor: Colors.white,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
@@ -406,7 +406,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     required String subtitle,
     required IconData icon,
     required String value,
-    required Color primaryRed,
+    required Color accentColor,
   }) {
     final isSelected = paymentMethod == value;
 
@@ -422,13 +422,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? primaryRed : const Color(0xFFE2E8F0),
+            color: isSelected ? accentColor : const Color(0xFFE2E8F0),
             width: isSelected ? 1.8 : 1,
           ),
           boxShadow: isSelected
               ? [
                   BoxShadow(
-                    color: primaryRed.withAlpha(15),
+                    color: accentColor.withAlpha(15),
                     blurRadius: 8,
                     offset: const Offset(0, 2),
                   ),
@@ -441,13 +441,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 color: isSelected
-                    ? const Color(0xFFFEF2F2)
+                    ? const Color(0xFFE6F4F3)
                     : const Color(0xFFF1F5F9),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Icon(
                 icon,
-                color: isSelected ? primaryRed : const Color(0xFF64748B),
+                color: isSelected ? accentColor : const Color(0xFF64748B),
                 size: 22,
               ),
             ),
@@ -483,7 +483,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: isSelected ? primaryRed : const Color(0xFFCBD5E1),
+                  color: isSelected ? accentColor : const Color(0xFFCBD5E1),
                   width: 2,
                 ),
               ),
@@ -494,7 +494,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         height: 10,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: primaryRed,
+                          color: accentColor,
                         ),
                       ),
                     )

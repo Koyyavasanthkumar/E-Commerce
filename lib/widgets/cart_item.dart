@@ -40,7 +40,7 @@ class CartItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const primaryRed = Color(0xFFDC2626);
+    const cartAccent = Color(0xFFC2593F); // Warm Terracotta for Cart
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -48,10 +48,10 @@ class CartItem extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
+        border: Border.all(color: const Color(0xFFEAE3DD)),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF0F172A).withAlpha(6),
+            color: const Color(0xFF1B2420).withAlpha(6),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -66,7 +66,7 @@ class CartItem extends StatelessWidget {
             child: Container(
               width: 70,
               height: 70,
-              color: const Color(0xFFF1F5F9),
+              color: const Color(0xFFF5EFEA),
               child: _buildThumbnail(product.imageUrl),
             ),
           ),
@@ -84,7 +84,7 @@ class CartItem extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 14.5,
                     fontWeight: FontWeight.w600,
-                    color: Color(0xFF0F172A),
+                    color: Color(0xFF1B2420),
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -92,18 +92,18 @@ class CartItem extends StatelessWidget {
                   '₹${product.price.toStringAsFixed(2)}',
                   style: const TextStyle(
                     fontSize: 13,
-                    color: Color(0xFF64748B),
+                    color: Color(0xFF647069),
                   ),
                 ),
                 const SizedBox(height: 8),
 
-                // Quantity Stepper Capsule with Red Accents
+                // Quantity Stepper Capsule with Terracotta Accents
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFFEF2F2),
+                    color: const Color(0xFFFDF0EC),
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFFECACA)),
+                    border: Border.all(color: const Color(0xFFF5CFC4)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -113,7 +113,7 @@ class CartItem extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                         child: const Padding(
                           padding: EdgeInsets.all(4),
-                          child: Icon(Icons.remove, size: 16, color: primaryRed),
+                          child: Icon(Icons.remove, size: 16, color: cartAccent),
                         ),
                       ),
                       Padding(
@@ -123,7 +123,7 @@ class CartItem extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w700,
-                            color: primaryRed,
+                            color: cartAccent,
                           ),
                         ),
                       ),
@@ -132,7 +132,7 @@ class CartItem extends StatelessWidget {
                         borderRadius: BorderRadius.circular(12),
                         child: const Padding(
                           padding: EdgeInsets.all(4),
-                          child: Icon(Icons.add, size: 16, color: primaryRed),
+                          child: Icon(Icons.add, size: 16, color: cartAccent),
                         ),
                       ),
                     ],
@@ -163,7 +163,7 @@ class CartItem extends StatelessWidget {
                 style: const TextStyle(
                   fontSize: 14.5,
                   fontWeight: FontWeight.w700,
-                  color: primaryRed,
+                  color: cartAccent,
                 ),
               ),
             ],

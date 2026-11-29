@@ -54,22 +54,25 @@ The app lets users go through a basic shopping flow:
 
 **4. Screenshots**
 
-Screenshots are not added to the repository yet. After taking screenshots from the app, create a `screenshots/` folder in the project root and add them here:
-
 **Home Screen**
-- Placeholder: Add `screenshots/home_screen.png` here.
+
+<img src="screenshots/home_screen.jpg" width="250" alt="Home Screen" />
 
 **Cart Screen**
-- Placeholder: Add `screenshots/cart_screen.png` here.
+
+<img src="screenshots/cart_screen.jpg" width="250" alt="Cart Screen" />
 
 **Checkout Screen**
-- Placeholder: Add `screenshots/checkout_screen.png` here.
+
+<img src="screenshots/checkout_screen.jpg" width="250" alt="Checkout Screen" />
 
 **Order Success Screen**
-- Placeholder: Add `screenshots/order_success_screen.png` here.
+
+<img src="screenshots/order_success_screen.jpg" width="250" alt="Order Success Screen" />
 
 **My Orders Screen**
-- Placeholder: Add `screenshots/my_orders_screen.png` here.
+
+<img src="screenshots/my_orders_screen.jpg" width="250" alt="My Orders Screen" />
 
 ---
 
@@ -112,6 +115,12 @@ Flutter-E-Commerece/
 │       ├── product_6.jpg
 │       ├── product_7.jpg
 │       └── product_8.jpg
+├── screenshots/
+│   ├── cart_screen.jpg
+│   ├── checkout_screen.jpg
+│   ├── home_screen.jpg
+│   ├── my_orders_screen.jpg
+│   └── order_success_screen.jpg
 ├── lib/
 │   ├── data/
 │   │   └── dummy_products.dart

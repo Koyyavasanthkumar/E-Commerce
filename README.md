@@ -1,6 +1,6 @@
 **1. E-Commerce Mobile Application**
 
-A simple Flutter and Dart shopping app where users can browse products, filter by category, manage their cart, place an order, and check their order history.
+A clean, straightforward shopping app built with Flutter and Dart. Users can browse through products, filter them by category, manage their shopping cart, place orders, and keep track of their order history—all locally on the device.
 
 ---
 

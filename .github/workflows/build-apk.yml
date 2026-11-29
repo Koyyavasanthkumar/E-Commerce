@@ -1,12 +1,15 @@
-name: Build Android APK
+name: Build APK and Deploy Web
 
 on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  build:
+  build-apk:
     runs-on: ubuntu-latest
 
     steps:
@@ -40,3 +43,46 @@ jobs:
         with:
           name: app-release
           path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Publish Direct APK Download Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: E-Commerce Latest APK
+          body: Direct APK download for the E-Commerce Flutter application.
+          files: build/app/outputs/flutter-apk/app-release.apk
+
+  deploy-web:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: 'stable'
+          cache: true
+
+      - name: Enable Web Platform & Custom Favicon
+        run: |
+          flutter create --platforms=web .
+          cp android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png web/favicon.png
+          cp android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png web/icons/Icon-192.png
+          cp android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png web/icons/Icon-512.png
+          cp android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png web/icons/Icon-maskable-192.png
+          cp android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png web/icons/Icon-maskable-512.png
+
+      - name: Install Dependencies
+        run: flutter pub get
+
+      - name: Build Web App
+        run: flutter build web --release --base-href /E-Commerce/
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./build/web
